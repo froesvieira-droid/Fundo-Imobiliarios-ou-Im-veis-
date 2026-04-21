@@ -11,7 +11,13 @@ export function useIsMobile() {
       setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
     }
     mql.addEventListener("change", onChange)
-    setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
+    
+    // Perform initial check
+    const initialCheck = () => {
+      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
+    }
+    initialCheck()
+
     return () => mql.removeEventListener("change", onChange)
   }, [])
 
